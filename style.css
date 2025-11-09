@@ -1,0 +1,202 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #222;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden; 
+}
+
+#game-ui-top {
+    text-align: center;
+}
+
+/* 新增：关卡显示样式 */
+#level-display {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #FFD700; /* 金色 */
+    margin-bottom: 5px;
+}
+
+#controls {
+    text-align: center;
+}
+
+#controls b {
+    color: #FFA500;
+    padding: 2px 6px;
+    background: #333;
+    border-radius: 4px;
+}
+
+#game-container {
+    width: 1000px;
+    height: 600px;
+    border: 3px solid #fff;
+    border-radius: 8px;
+    position: relative; 
+    overflow: hidden; 
+    background-image: url('assets/bg.png');
+    background-size: cover; 
+    background-position: center;
+}
+
+.character {
+    position: absolute; 
+    width: 150px;       
+    height: 150px;
+    object-fit: contain; 
+    transition: transform 0.1s ease-out, opacity 0.1s ease-out, filter 0.3s ease-in-out;
+}
+
+#trex {
+    bottom: 50px;
+    left: 100px;
+    z-index: 10; 
+}
+
+#robot {
+    bottom: 50px;
+    right: 100px;
+    /* transform: scaleX(-1);*/
+    z-index: 10; 
+}
+
+/* --- 动画类 --- */
+
+#trex.attacking {
+    transform: scale(1.1); 
+}
+
+/* 新增：霸王龙被击中动画 */
+#trex.hit {
+    animation: trexHit 0.3s ease-in-out;
+}
+
+@keyframes trexHit {
+    0% { transform: translate(0, 0); opacity: 1; }
+    30% { transform: translate(25px, 0) rotate(-5deg); opacity: 0.5; } /* 向后退 */
+    100% { transform: translate(0, 0); opacity: 1; }
+}
+
+
+#robot.hit {
+    animation: robotHit 0.3s ease-in-out;
+}
+
+@keyframes robotHit {
+    0% { transform: translate(0, 0); opacity: 1; }
+    30% { transform: translate(-25px, 0) rotate(5deg); opacity: 0.5; }
+    100% { transform: translate(0, 0); opacity: 1; }
+}
+
+
+/* --- 子弹样式 --- */
+.fireball, .iron-ball, .robot-bullet {
+    position: absolute;
+    z-index: 20; 
+    transition: left 0.1s linear, top 0.1s linear;
+}
+
+.fireball {
+    width: 40px;
+    height: 40px;
+    background-color: #FFA500; 
+    border-radius: 50%; 
+    border: 3px solid #FF4500; 
+    box-shadow: 0 0 15px #FFD700; 
+}
+
+.iron-ball {
+    width: 50px; 
+    height: 50px;
+    background: radial-gradient(circle at 30% 30%, #e0e0e0, #808080);
+    border-radius: 50%;
+    border: 3px solid #666;
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.7); 
+}
+
+/* 新增：机器人子弹样式 */
+.robot-bullet {
+    width: 30px;
+    height: 10px;
+    background-color: #E63946; /* 红色 */
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px #FF4500;
+}
+
+
+/* --- 血条样式 (不变) --- */
+.health-bar-container {
+    position: absolute;
+    width: 300px;
+    z-index: 5; 
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+}
+/* ... (省略未改变的血条样式) ... */
+.health-bar-label { margin-bottom: 4px; font-size: 1.2em; }
+.health-bar { width: 100%; height: 25px; background-color: #555; border: 2px solid #fff; border-radius: 5px; overflow: hidden; }
+.health-bar-inner { width: 100%; height: 100%; background-color: #4CAF50; transition: width 0.3s ease-in-out; }
+#trex-health-container { top: 20px; left: 20px; }
+#robot-health-container { top: 20px; right: 20px; }
+
+
+/* --- 新增：UI 覆盖层样式 --- */
+
+.hidden {
+    display: none !important; /* 强制隐藏 */
+}
+
+/* 游戏内消息 (例如 "警告！") */
+#game-message {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    font-weight: bold;
+    color: #E63946; /* 红色警告 */
+    padding: 20px;
+    background-color: rgba(0,0,0,0.7);
+    border-radius: 10px;
+    z-index: 100;
+    text-align: center;
+    /* 渐隐动画 */
+    animation: fadeOut 3s forwards; 
+}
+
+/* 消息渐隐动画 */
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    70% { opacity: 1; } /* 保持显示一段时间 */
+    100% { opacity: 0; }
+}
+
+/* 下一关按钮 */
+#next-level-button {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    font-weight: bold;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+    z-index: 100;
+    transition: background-color 0.2s;
+}
+
+#next-level-button:hover {
+    background-color: #45a049;
+}

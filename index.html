@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot vs T-Rex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-ui-top">
+        <h1>霸王龙 vs 机器人</h1>
+        <div id="level-display">关卡: 1/∞</div>
+    </div>
+    
+    <div id="controls">
+        <p><b>箭头键</b> 移动, <b>空格键</b> 攻击, <b>T</b> 变身</p>
+    </div>
+
+    <div id="game-container">
+        
+        <img src="assets/trex.png" id="trex" class="character">
+        <img src="assets/robot.png" id="robot" class="character"> <div class="health-bar-container" id="trex-health-container">
+            <div class="health-bar-label">霸王龙</div>
+            <div class="health-bar">
+                <div id="trex-health" class="health-bar-inner"></div>
+            </div>
+        </div>
+
+        <div class="health-bar-container" id="robot-health-container">
+            <div class="health-bar-label">机器人</div>
+            <div class="health-bar">
+                <div id="robot-health" class="health-bar-inner"></div>
+            </div>
+        </div>
+
+        <div id="game-message" class="hidden"></div>
+
+        <button id="next-level-button" class="hidden">前往下一关</button>
+
+    </div>
+
+    <audio id="attack-sound" src="assets/attack.mp3" preload="auto"></audio>
+    <script src="game.js" defer></script>
+</body>
+</html>
